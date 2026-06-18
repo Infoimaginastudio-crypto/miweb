@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iMaGinA Studio | Estrategia, Branding y Redes Sociales con Sentido</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Montserrat (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Minimalist Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            primary: '#6c0c2b',   // Principal: plum oscuro
+                            accent: '#c36479',    // Acento: dusty rose
+                            bg: '#f9f6f3',        // Fondo: warm off-white/cream
+                            darkText: '#2d141a',  // Texto oscuro de alto contraste
+                            lightMuted: '#e8dfd8' // Muted neutral lines
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f9f6f3;
+            color: #2d141a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar matching palette */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f6f3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c36479;
+            border-radius: 3px;
+        }
+        .pinterest-card:hover img {
+            transform: scale(1.03);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-studio-accent selection:text-white">
+
+    <!-- Sticky Header (Optimized height to be "más finito" and beautifully aligned) -->
+    <header class="sticky top-0 z-50 bg-studio-bg/95 backdrop-blur-md border-b border-studio-lightMuted/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-1 md:py-1.5 flex items-center justify-between">
+            <!-- Brand Logo (Perfect alignment, non-interactive, elegant sizing to occupy full vertical space) -->
+            <a href="#" onclick="switchTab('home')" class="flex items-center justify-center focus:outline-none select-none pointer-events-none">
+                <img src="https://i.imgur.com/84KvUp2.png" alt="iMaGinA Logo" class="h-20 md:h-24 w-auto object-contain block" onerror="this.src='https://i.imgur.com/84KvUp2.png';">
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex space-x-10 lg:space-x-12 items-center">
+                <button onclick="switchTab('home')" id="nav-home" class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-studio-primary hover:text-studio-accent transition-colors duration-300 border-b-2 border-transparent pb-1">Inicio</button>
+                <button onclick="switchTab('servicios')" id="nav-servicios" class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-studio-primary/75 hover:text-studio-accent transition-colors duration-300 border-b-2 border-transparent pb-1">Servicios</button>
+                <button onclick="switchTab('sobre-mi')" id="nav-sobre-mi" class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-studio-primary/75 hover:text-studio-accent transition-colors duration-300 border-b-2 border-transparent pb-1">Sobre Mí</button>
+                <button onclick="switchTab('contacto')" id="nav-contacto" class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-studio-primary/75 hover:text-studio-accent transition-colors duration-300 border-b-2 border-transparent pb-1">Contacto</button>
+            </nav>
+
+            <!-- CTA Header Button -->
+            <div class="hidden md:block">
+                <button onclick="switchTab('contacto')" class="px-6 py-2.5 text-[10px] uppercase tracking-[0.25em] text-white bg-studio-primary hover:bg-studio-accent transition-all duration-300 rounded-full font-medium shadow-sm hover:shadow-md">
+                    Trabajar juntas
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-studio-primary p-2 focus:outline-none" aria-label="Menu">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu-panel" class="hidden md:hidden bg-studio-bg border-b border-studio-lightMuted px-6 py-8 transition-all duration-300">
+            <div class="flex flex-col space-y-6">
+                <button onclick="switchTab('home')" class="text-left text-lg font-serif-elegant font-medium text-studio-primary py-2 border-b border-studio-lightMuted/30">Inicio</button>
+                <button onclick="switchTab('servicios')" class="text-left text-lg font-serif-elegant font-medium text-studio-primary py-2 border-b border-studio-lightMuted/30">Servicios</button>
+                <button onclick="switchTab('sobre-mi')" class="text-left text-lg font-serif-elegant font-medium text-studio-primary py-2 border-b border-studio-lightMuted/30">Sobre Mí</button>
+                <button onclick="switchTab('contacto')" class="text-left text-lg font-serif-elegant font-medium text-studio-primary py-2 border-b border-studio-lightMuted/30">Contacto</button>
+                <button onclick="switchTab('contacto')" class="w-full text-center py-3 text-xs uppercase tracking-widest text-white bg-studio-primary rounded-md font-medium">Trabajar juntas</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container with elegant view transitions -->
+    <main class="flex-grow">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home" class="view-content active transition-opacity duration-500 ease-in-out">
+            
+            <!-- Hero Section -->
+            <section class="max-w-7xl mx-auto px-6 py-16 md:py-28 flex flex-col justify-center items-center text-center relative overflow-hidden">
+                <!-- Soft artistic decorative SVG circle background -->
+                <div class="absolute right-10 top-10 opacity-30 pointer-events-none">
+                    <svg width="220" height="220" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="#c36479" stroke-width="0.5" stroke-dasharray="3 3"/>
+                        <circle cx="50" cy="50" r="30" stroke="#6c0c2b" stroke-width="0.2"/>
+                    </svg>
+                </div>
+                
+                <p class="text-xs md:text-sm uppercase tracking-[0.3em] text-studio-accent font-medium mb-6">iMaGinA Studio — Branding & Redes</p>
+                
+                <h1 class="font-serif-elegant text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-studio-primary leading-[1.1] max-w-5xl tracking-tight mb-8 font-light">
+                    Creamos marcas que se ven bien <br class="hidden md:inline">
+                    <span class="italic font-normal text-studio-accent">y tienen sentido.</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg md:text-xl text-studio-darkText/80 font-light max-w-2xl leading-relaxed mb-12 font-sans">
+                    Estrategia, contenido y branding para crecer en redes con sentido.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="switchTab('contacto')" class="px-8 py-4 text-xs uppercase tracking-widest text-white bg-studio-primary hover:bg-studio-accent transition-all duration-300 rounded-full font-medium shadow-md min-w-[200px]">
+                        Trabajar juntas
+                    </button>
+                    <button onclick="switchTab('servicios')" class="px-8 py-4 text-xs uppercase tracking-widest text-studio-primary hover:text-studio-accent border border-studio-primary/30 hover:border-studio-accent transition-all duration-300 rounded-full font-medium min-w-[200px]">
+                        Ver Servicios
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section 1 — Qué hacemos -->
+            <section class="bg-[#f0eae4] py-20 md:py-28 border-y border-studio-lightMuted/50">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Text content column -->
+                        <div class="lg:col-span-7">
+                            <span class="text-xs uppercase tracking-widest text-studio-accent font-semibold block mb-3">DIRECCIÓN Y PROPÓSITO</span>
+                            <h2 class="font-serif-elegant text-3xl md:text-5xl text-studio-primary leading-tight mb-6 font-light">
+                                En iMaGinA ayudamos a marcas a dejar de improvisar y empezar a tener una dirección clara.
+                            </h2>
+                            <p class="text-studio-darkText/80 text-base md:text-lg leading-relaxed font-light mb-4">
+                                Porque no se trata solo de estar en redes, sino de saber qué estás haciendo y por qué.
+                            </p>
+                        </div>
+                        
+                        <!-- Visual/Illustrative column with Pinterest elegant feel -->
+                        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                            <div class="relative w-full max-w-md p-6 bg-studio-bg border border-studio-lightMuted rounded-2xl shadow-sm">
+                                <div class="w-full aspect-[4/5] bg-[#ece3da] rounded-xl overflow-hidden flex flex-col justify-between p-8 relative bg-cover bg-center" style="background-image: url('https://i.imgur.com/fKMcr5i.png');">
+                                    <!-- Dynamic minimal graphic simulating social post/branding outline -->
+                                    <div class="flex justify-between items-center z-10">
+                                        <span class="font-serif-elegant text-sm text-studio-primary tracking-widest font-bold">i.mga</span>
+                                        <span class="text-xs tracking-widest uppercase text-studio-accent">Estrategia</span>
+                                    </div>
+                                    <div class="mt-8 mb-auto mr-auto max-w-[180px] space-y-4 z-10 text-left">
+                                        <div class="h-[1px] bg-studio-primary/20 w-1/3"></div>
+                                        <div class="font-serif-elegant text-3xl sm:text-4xl text-studio-primary italic font-light">Coherencia</div>
+                                        <div class="h-[1px] bg-studio-primary/20 w-2/3"></div>
+                                        <div class="font-sans text-[10px] uppercase tracking-widest text-studio-darkText/75 leading-normal">Contenido con propósito</div>
+                                    </div>
+                                    <div class="flex justify-between items-end text-[10px] text-studio-primary/60 tracking-widest uppercase z-10">
+                                        <span>imagina studio</span>
+                                        <span></span>
+                                    </div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-studio-accent/5 to-transparent pointer-events-none z-0"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 — Servicios Resumidos -->
+            <section class="max-w-7xl mx-auto px-6 py-20 md:py-28">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <p class="text-xs uppercase tracking-widest text-studio-accent font-semibold mb-3">NUESTROS PILARES</p>
+                    <h2 class="font-serif-elegant text-3xl md:text-4xl text-studio-primary mb-6">Trabajamos tu marca de forma completa, para que todo encaje y tenga coherencia.</h2>
+                    <p class="text-studio-darkText/70 font-light">Estrategia · Branding · Contenido · Redes Sociales</p>
+                </div>
+
+                <!-- Horizontal pill cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-studio-bg border border-studio-lightMuted p-8 rounded-2xl text-center group hover:border-studio-primary hover:shadow-md transition-all duration-300">
+                        <div class="w-12 h-12 rounded-full bg-studio-accent/10 flex items-center justify-center mx-auto mb-6 text-studio-primary group-hover:bg-studio-primary group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-compass text-lg"></i>
+                        </div>
+                        <h3 class="font-serif-elegant text-xl text-studio-primary font-medium mb-2">Estrategia</h3>
+                        <p class="text-xs text-studio-darkText/75 leading-relaxed font-light">Dirección y claridad para asentar los pilares antes de comunicar.</p>
+                    </div>
+
+                    <div class="bg-studio-bg border border-studio-lightMuted p-8 rounded-2xl text-center group hover:border-studio-primary hover:shadow-md transition-all duration-300">
+                        <div class="w-12 h-12 rounded-full bg-studio-accent/10 flex items-center justify-center mx-auto mb-6 text-studio-primary group-hover:bg-studio-primary group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-signature text-lg"></i>
+                        </div>
+                        <h3 class="font-serif-elegant text-xl text-studio-primary font-medium mb-2">Branding</h3>
+                        <p class="text-xs text-studio-darkText/75 leading-relaxed font-light">Construcción de la base de tu marca con sentido and personalidad.</p>
+                    </div>
+
+                    <div class="bg-studio-bg border border-studio-lightMuted p-8 rounded-2xl text-center group hover:border-studio-primary hover:shadow-md transition-all duration-300">
+                        <div class="w-12 h-12 rounded-full bg-studio-accent/10 flex items-center justify-center mx-auto mb-6 text-studio-primary group-hover:bg-studio-primary group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        </div>
+                        <h3 class="font-serif-elegant text-xl text-studio-primary font-medium mb-2">Contenido</h3>
+                        <p class="text-xs text-studio-darkText/75 leading-relaxed font-light">Diseño y piezas alineadas para conectar de forma honesta.</p>
+                    </div>
+
+                    <div class="bg-studio-bg border border-studio-lightMuted p-8 rounded-2xl text-center group hover:border-studio-primary hover:shadow-md transition-all duration-300">
+                        <div class="w-12 h-12 rounded-full bg-studio-accent/10 flex items-center justify-center mx-auto mb-6 text-studio-primary group-hover:bg-studio-primary group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-hashtag text-lg"></i>
+                        </div>
+                        <h3 class="font-serif-elegant text-xl text-studio-primary font-medium mb-2">Redes Sociales</h3>
+                        <p class="text-xs text-studio-darkText/75 leading-relaxed font-light">Presencia e intención para crecer con objetivos claros.</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="switchTab('servicios')" class="inline-flex items-center space-x-2 text-sm uppercase tracking-widest font-semibold text-studio-primary hover:text-studio-accent transition-colors duration-300">
+                        <span>Explorar servicios en detalle</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section 3 — Diferencial -->
+            <section class="bg-studio-primary text-studio-bg py-20 md:py-28 relative overflow-hidden">
+                <div class="absolute inset-0 bg-radial-gradient from-studio-accent/20 to-transparent pointer-events-none"></div>
+                <div class="max-w-7xl mx-auto px-6 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.2em] text-studio-accent font-semibold block mb-4">NUESTRO ENFOQUE</span>
+                            <h2 class="font-serif-elegant text-4xl md:text-5xl text-white font-light leading-tight mb-8">
+                                No creemos en hacer por hacer.
+                            </h2>
+                            <p class="text-studio-bg/80 text-base md:text-lg font-light leading-relaxed mb-6">
+                                Cada decisión, cada diseño y cada publicación tiene un sentido detrás.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <!-- Comparison points -->
+                            <div class="p-6 bg-white/5 border border-white/10 rounded-xl">
+                                <h3 class="font-serif-elegant text-lg text-studio-accent font-medium mb-2">Decisiones Estratégicas</h3>
+                                <p class="text-sm text-studio-bg/70 font-light">No damos un paso sin entender el porqué.</p>
+                            </div>
+                            <div class="p-6 bg-white/5 border border-white/10 rounded-xl">
+                                <h3 class="font-serif-elegant text-lg text-studio-accent font-medium mb-2">Diseños con Propósito</h3>
+                                <p class="text-sm text-studio-bg/70 font-light">La estética tiene valor cuando transmite lo correcto.</p>
+                            </div>
+                            <div class="p-6 bg-white/5 border border-white/10 rounded-xl">
+                                <h3 class="font-serif-elegant text-lg text-studio-accent font-medium mb-2">Publicaciones Reales</h3>
+                                <p class="text-sm text-studio-bg/70 font-light">Buscamos conectar y generar coherencia en cada mensaje.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4 — CTA Principal -->
+            <section class="max-w-7xl mx-auto px-6 py-24 md:py-32 text-center relative">
+                <div class="max-w-3xl mx-auto flex flex-col items-center">
+                    <span class="text-xs uppercase tracking-[0.2em] text-studio-accent font-semibold mb-6 block">EL SIGUIENTE PASO</span>
+                    <h2 class="font-serif-elegant text-4xl sm:text-5xl md:text-6xl text-studio-primary font-light mb-8 leading-tight">
+                        Tu marca puede verse bien, <br>
+                        <span class="italic font-normal text-studio-accent">pero también puede funcionar mejor.</span>
+                    </h2>
+                    <p class="text-studio-darkText/80 text-base md:text-lg leading-relaxed font-light mb-12">
+                        Imagina todo lo que puedes hacer cuando todo empieza a encajar.
+                    </p>
+                    <button onclick="switchTab('contacto')" class="px-10 py-5 text-xs uppercase tracking-widest text-white bg-studio-primary hover:bg-studio-accent transition-all duration-300 rounded-full font-semibold shadow-md inline-block">
+                        Contactar <i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= SERVICES VIEW ================= -->
+        <div id="view-servicios" class="view-content hidden transition-opacity duration-500 ease-in-out">
+            
+            <!-- Hero Servicios -->
+            <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+                <div class="max-w-3xl">
+                    <p class="text-xs uppercase tracking-widest text-studio-accent font-semibold mb-3">CONOCE LO QUE OFRECEMOS</p>
+                    <h1 class="font-serif-elegant text-4xl md:text-6xl text-studio-primary mb-6 font-light">Nuestros Servicios</h1>
+                    <p class="text-lg md:text-xl text-studio-darkText/80 font-light leading-relaxed">
+                        Cada marca está en un punto distinto, por eso nos adaptamos a ti y a lo que necesitas.
+                    </p>
+                </div>
+
+                <!-- Custom Grid layout (Pinterest-Inspired Editorial Card Layout) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+                    
+                    <!-- Card 1: Branding -->
+                    <div class="bg-white border border-studio-lightMuted rounded-2xl p-8 hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 bg-studio-primary/10 text-studio-primary font-semibold rounded-full">01 / BASE</span>
+                                <span class="text-studio-accent group-hover:text-studio-primary transition-colors text-xl"><i class="fa-solid fa-compass"></i></span>
+                            </div>
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-medium mb-4">Branding</h3>
+                            <p class="text-sm text-studio-darkText/75 leading-relaxed font-light mb-6">
+                                Aquí es donde empieza todo. Definimos la base de tu marca: qué dices, cómo lo dices y a quién te diriges. Para que tengas claridad y dejes de ir sin rumbo.
+                            </p>
+                        </div>
+                        <div class="border-t border-studio-lightMuted/40 pt-4 flex justify-between items-center mt-6">
+                            <span class="text-xs tracking-widest uppercase text-studio-accent">Dirección y Claridad</span>
+                            <button onclick="selectPackage('branding')" class="text-xs font-semibold text-studio-primary uppercase tracking-wider hover:underline">Saber más</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Identidad Visual -->
+                    <div class="bg-white border border-studio-lightMuted rounded-2xl p-8 hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 bg-studio-primary/10 text-studio-primary font-semibold rounded-full">02 / ESTÉTICA</span>
+                                <span class="text-studio-accent group-hover:text-studio-primary transition-colors text-xl"><i class="fa-solid fa-palette"></i></span>
+                            </div>
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-medium mb-4">Identidad Visual</h3>
+                            <p class="text-sm text-studio-darkText/75 leading-relaxed font-light mb-6">
+                                Le damos forma a tu marca. Creamos un estilo visual cuidado y coherente para que transmitas bien lo que quieres.
+                            </p>
+                        </div>
+                        <div class="border-t border-studio-lightMuted/40 pt-4 flex justify-between items-center mt-6">
+                            <span class="text-xs tracking-widest uppercase text-studio-accent">Estilo & Coherencia</span>
+                            <button onclick="selectPackage('identidad')" class="text-xs font-semibold text-studio-primary uppercase tracking-wider hover:underline">Saber más</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Redes Sociales -->
+                    <div class="bg-white border border-studio-lightMuted rounded-2xl p-8 hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 bg-studio-primary/10 text-studio-primary font-semibold rounded-full">03 / CRECIMIENTO</span>
+                                <span class="text-studio-accent group-hover:text-studio-primary transition-colors text-xl"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                            </div>
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-medium mb-4">Redes Sociales</h3>
+                            <p class="text-sm text-studio-darkText/75 leading-relaxed font-light mb-6">
+                                Organizamos tu presencia en redes. Para que no publiques por publicar y empieces a comunicar con intención.
+                            </p>
+                        </div>
+                        <div class="border-t border-studio-lightMuted/40 pt-4 flex justify-between items-center mt-6">
+                            <span class="text-xs tracking-widest uppercase text-studio-accent">Presencia & Intención</span>
+                            <button onclick="selectPackage('redes')" class="text-xs font-semibold text-studio-primary uppercase tracking-wider hover:underline">Saber más</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Creación de Contenido -->
+                    <div class="bg-white border border-studio-lightMuted rounded-2xl p-8 hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 bg-studio-primary/10 text-studio-primary font-semibold rounded-full">04 / PRODUCCIÓN</span>
+                                <span class="text-studio-accent group-hover:text-studio-primary transition-colors text-xl"><i class="fa-solid fa-video"></i></span>
+                            </div>
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-medium mb-4">Creación de Contenido</h3>
+                            <p class="text-sm text-studio-darkText/75 leading-relaxed font-light mb-6">
+                                Pensamos y creamos contenido alineado contigo. Nada se sube porque sí, todo tiene un objetivo.
+                            </p>
+                        </div>
+                        <div class="border-t border-studio-lightMuted/40 pt-4 mt-6">
+                            <span class="text-xs tracking-widest uppercase text-studio-accent">Ideas & Ejecución</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Copywriting -->
+                    <div class="bg-white border border-studio-lightMuted rounded-2xl p-8 hover:shadow-xl transition-all duration-500 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 bg-studio-primary/10 text-studio-primary font-semibold rounded-full">05 / PERSUASIÓN</span>
+                                <span class="text-studio-accent group-hover:text-studio-primary transition-colors text-xl"><i class="fa-solid fa-pen-nib"></i></span>
+                            </div>
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-medium mb-4">Copywriting</h3>
+                            <p class="text-sm text-studio-darkText/75 leading-relaxed font-light mb-6">
+                                Te ayudamos a decir lo que quieres decir, pero mejor. Textos claros, naturales y pensados para conectar con tu cliente.
+                            </p>
+                        </div>
+                        <div class="border-t border-studio-lightMuted/40 pt-4 mt-6">
+                            <span class="text-xs tracking-widest uppercase text-studio-accent">Palabras que Conectan</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Visual Editorial Block -->
+                    <div class="bg-studio-accent/10 border border-studio-accent/30 rounded-2xl p-8 flex flex-col justify-between items-start">
+                        <div>
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-light mb-4">¿Quieres un plan adaptado a tu medida?</h3>
+                            <p class="text-sm text-studio-darkText/80 font-light leading-relaxed mb-6">
+                                No te preocupes por tener que encajar en un único servicio cerrado. A continuación, puedes crear tu pack de estudio ideal.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('contacto')" class="px-8 py-4 bg-studio-primary text-white hover:bg-studio-accent transition-all duration-300 text-xs font-semibold uppercase tracking-widest rounded-full shadow-md flex items-center justify-center space-x-2">
+                            <span>Personalizar Pack</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= SOBRE MÍ VIEW ================= -->
+        <div id="view-sobre-mi" class="view-content hidden transition-opacity duration-500 ease-in-out">
+            
+            <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left: Marta's Editorial Portrait Mockup / Bio Block -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm">
+                            <!-- Background accent block mimicking editorial layout -->
+                            <div class="absolute -top-4 -left-4 w-full h-full border border-studio-accent/40 rounded-2xl pointer-events-none"></div>
+                            
+                            <!-- Main stylized portrait representation -->
+                            <div class="relative bg-[#efe5dd] border border-studio-lightMuted rounded-2xl aspect-[3/4] p-8 flex flex-col justify-between overflow-hidden shadow-sm">
+                                <div class="flex justify-between items-center z-10">
+                                    <span class="font-serif-elegant italic text-studio-primary text-xl">Marta</span>
+                                    <span class="text-[10px] tracking-widest uppercase text-studio-accent">Fundadora</span>
+                                </div>
+                                
+                                <!-- Stylized profile icon/illustration inside visual block -->
+                                <div class="my-auto flex flex-col items-center justify-center text-center space-y-4 z-10">
+                                    <div class="w-24 h-24 rounded-full bg-studio-primary/10 flex items-center justify-center text-studio-primary text-3xl font-serif-elegant italic border border-studio-primary/20">
+                                        M
+                                    </div>
+                                    <div>
+                                        <p class="font-serif-elegant text-xl text-studio-primary font-medium">iMaGinA Studio</p>
+                                        <p class="text-xs text-studio-accent tracking-widest uppercase mt-1">Alicante, ES / Remoto</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center text-[11px] text-studio-primary/60 tracking-wider font-sans z-10">
+                                    «Comunicar con sentido es dar dirección al talento»
+                                </div>
+                                
+                                <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-studio-accent/10 rounded-full blur-2xl"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Narrative story -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <h2 class="font-serif-elegant text-4xl md:text-5xl text-studio-primary font-light leading-tight">
+                            Hola, soy Marta <br>
+                            <span class="italic font-normal text-studio-accent">y estoy detrás de iMaGinA.</span>
+                        </h2>
+
+                        <div class="h-[1px] bg-studio-lightMuted w-1/4 my-6"></div>
+
+                        <p class="text-studio-darkText/80 text-base leading-relaxed font-light">
+                            El nombre nace de mis iniciales, pero también tiene mucho que ver con cómo entiendo las marcas. Porque al final, todo empieza por una idea. Por imaginar qué quieres transmitir, cómo quieres que te vean y hasta dónde quieres llegar.
+                        </p>
+                        
+                        <p class="text-studio-darkText/80 text-base leading-relaxed font-light">
+                            Estudié marketing y publicidad y me di cuenta de que muchas marcas estaban en redes sin una base clara, sin estrategia y un poco a prueba y error.
+                        </p>
+
+                        <p class="text-studio-darkText/80 text-base leading-relaxed font-light">
+                            Ahí es donde nace iMaGinA. Un espacio donde las marcas dejan de improvisar y empiezan a construir algo con sentido. Trabajo desde la estrategia y la estética para que tu marca no solo se vea bien, sino que tenga una idea detrás. Porque al final, todo empieza por imaginarlo… pero también por saber cómo hacerlo realidad.
+                        </p>
+
+                        <!-- Highlights list -->
+                        <div class="grid grid-cols-2 gap-4 pt-6">
+                            <div class="flex items-start space-x-3">
+                                <div class="text-studio-accent mt-1"><i class="fa-regular fa-circle-check"></i></div>
+                                <div>
+                                    <h4 class="font-serif-elegant font-medium text-studio-primary text-sm">Enfoque Real</h4>
+                                    <p class="text-xs text-studio-darkText/60 mt-1">Trabajamos las marcas desde la raíz y con sentido.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-studio-accent mt-1"><i class="fa-regular fa-circle-check"></i></div>
+                                <div>
+                                    <h4 class="font-serif-elegant font-medium text-studio-primary text-sm">Visión Estética</h4>
+                                    <p class="text-xs text-studio-darkText/60 mt-1">Estilos visuales limpios, editoriales y cuidados.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= CONTACT VIEW ================= -->
+        <div id="view-contacto" class="view-content hidden transition-opacity duration-500 ease-in-out">
+            
+            <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left Column: Contact details and Social cards -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-studio-accent font-semibold block mb-3">CONECTEMOS</span>
+                            <h1 class="font-serif-elegant text-4xl md:text-5xl text-studio-primary font-light">Contacto Directo</h1>
+                            <p class="text-studio-darkText/85 font-light mt-4 leading-relaxed">
+                                Si sientes que tu marca puede dar más, escríbeme y lo vemos juntas. También puedes escribirme directamente y vemos cómo podemos trabajar juntas.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Email copier button block -->
+                            <div class="p-6 bg-white border border-studio-lightMuted rounded-xl flex items-center justify-between group hover:border-studio-primary transition-all duration-300">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-studio-accent font-semibold mb-1">Correo Electrónico</p>
+                                    <p class="font-mono text-sm font-medium text-studio-primary select-all" id="studio-email">infoimagina.studio@gmail.com</p>
+                                </div>
+                                <button onclick="copyEmailToClipboard()" class="w-10 h-10 bg-studio-bg rounded-lg flex items-center justify-center text-studio-primary hover:bg-studio-primary hover:text-white transition-all duration-300" title="Copiar email">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <!-- Instagram connection block -->
+                            <a href="https://instagram.com/imaginastudioo" target="_blank" class="p-6 bg-white border border-studio-lightMuted rounded-xl flex items-center justify-between group hover:border-studio-primary transition-all duration-300 block">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-widest text-studio-accent font-semibold mb-1">Instagram Social</p>
+                                    <p class="font-serif-elegant text-base font-semibold text-studio-primary">@imaginastudioo</p>
+                                </div>
+                                <div class="w-10 h-10 bg-studio-bg rounded-lg flex items-center justify-center text-studio-primary group-hover:bg-studio-primary group-hover:text-white transition-all duration-300">
+                                    <i class="fa-brands fa-instagram text-lg"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Cierre Brand Statement Quote -->
+                        <div class="p-6 border-l-2 border-studio-accent bg-[#f4edeb] rounded-r-xl">
+                            <p class="font-serif-elegant italic text-base text-studio-primary">
+                                "No se trata solo de estar en redes, sino de cómo estás. Imagina lo que puede pasar cuando tu marca tiene dirección."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white border border-studio-lightMuted rounded-2xl p-6 md:p-10 shadow-sm">
+                            <h3 class="font-serif-elegant text-2xl text-studio-primary font-medium mb-2">Cuéntanos sobre tu marca</h3>
+                            <p class="text-xs text-studio-darkText/60 font-light mb-8">Rellena este breve formulario y te responderemos en un plazo máximo de 24-48 horas hábiles.</p>
+                            
+                            <form id="contact-studio-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-widest text-studio-darkText/70 mb-2 font-medium">¿Cómo te llamas?</label>
+                                        <input type="text" id="form-name" required class="w-full px-4 py-3 bg-studio-bg border border-studio-lightMuted rounded-lg focus:outline-none focus:border-studio-primary text-sm transition-colors" placeholder="Tu nombre">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-widest text-studio-darkText/70 mb-2 font-medium">¿Cuál es tu marca?</label>
+                                        <input type="text" id="form-brand" class="w-full px-4 py-3 bg-studio-bg border border-studio-lightMuted rounded-lg focus:outline-none focus:border-studio-primary text-sm transition-colors" placeholder="Nombre de tu proyecto o cuenta">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-widest text-studio-darkText/70 mb-2 font-medium">Tu correo de contacto</label>
+                                        <input type="email" id="form-email" required class="w-full px-4 py-3 bg-studio-bg border border-studio-lightMuted rounded-lg focus:outline-none focus:border-studio-primary text-sm transition-colors" placeholder="ejemplo@correo.com">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase tracking-widest text-studio-darkText/70 mb-2 font-medium">¿En qué estás interesada?</label>
+                                        <div id="form-interest" class="w-full px-4 py-3 bg-studio-bg border border-studio-lightMuted rounded-lg focus-within:border-studio-primary text-sm transition-colors text-studio-darkText/80 space-y-2 max-h-48 overflow-y-auto">
+                                            <label class="flex items-center space-x-2 cursor-pointer hover:text-studio-primary"><input type="checkbox" name="interest" value="Completo" class="accent-studio-primary"> Estrategia & Identidad Completa</label>
+                                            <label class="flex items-center space-x-2 cursor-pointer hover:text-studio-primary"><input type="checkbox" name="interest" value="Branding" class="accent-studio-primary"> Solo Branding</label>
+                                            <label class="flex items-center space-x-2 cursor-pointer hover:text-studio-primary"><input type="checkbox" name="interest" value="Identidad" class="accent-studio-primary"> Identidad Visual & Estilo</label>
+                                            <label class="flex items-center space-x-2 cursor-pointer hover:text-studio-primary"><input type="checkbox" name="interest" value="Redes" class="accent-studio-primary"> Gestión Mensual de Redes Sociales</label>
+                                            <label class="flex items-center space-x-2 cursor-pointer hover:text-studio-primary"><input type="checkbox" name="interest" value="Contenido" class="accent-studio-primary"> Producción Creativa de Contenido</label>
+                                            <label class="flex items-center space-x-2 cursor-pointer hover:text-studio-primary"><input type="checkbox" name="interest" value="Copy" class="accent-studio-primary"> Redacción & Copywriting</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase tracking-widest text-studio-darkText/70 mb-2 font-medium">Mensaje / ¿Qué te gustaría lograr?</label>
+                                    <textarea id="form-message" rows="5" required class="w-full px-4 py-3 bg-studio-bg border border-studio-lightMuted rounded-lg focus:outline-none focus:border-studio-primary text-sm transition-colors" placeholder="Cuéntanos un poco sobre tu visión actual y tus metas..."></textarea>
+                                </div>
+
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full py-4 text-xs uppercase tracking-widest text-white bg-studio-primary hover:bg-studio-accent transition-all duration-300 rounded-lg font-semibold shadow-sm">
+                                        Enviar Mensaje <i class="fa-regular fa-paper-plane ml-2"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Interactive Service Planner Section (Moved here) -->
+            <section id="pack-planner" class="bg-[#f0eae4] py-20 border-t border-studio-lightMuted">
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <span class="text-[10px] uppercase tracking-[0.35em] text-studio-accent font-semibold block mb-2">HERRAMIENTA INTERACTIVA</span>
+                        <h2 class="font-serif-elegant text-3xl md:text-4xl text-studio-primary font-light">Diseña tu propuesta de estudio</h2>
+                        <p class="text-sm text-studio-darkText/80 font-light mt-3 max-w-lg mx-auto">Selecciona los servicios que tu marca necesita y genera un borrador de propuesta instantáneo para enviárnoslo.</p>
+                    </div>
+
+                    <div class="bg-studio-bg rounded-3xl p-6 md:p-10 border border-studio-lightMuted shadow-sm">
+                        <!-- Step 1: Selection -->
+                        <p class="text-xs font-semibold tracking-wider text-studio-accent uppercase mb-4">Paso 1: Elige tus servicios</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <!-- Option 1 -->
+                            <label class="flex items-center justify-between p-4 rounded-xl border border-studio-lightMuted/60 bg-[#faf8f6] cursor-pointer hover:border-studio-primary transition-all duration-300 select-none">
+                                <div class="flex items-center space-x-4">
+                                    <input type="checkbox" id="srv-branding" class="w-5 h-5 accent-studio-primary cursor-pointer" onchange="updatePlannerProposal()">
+                                    <div>
+                                        <p class="font-serif-elegant text-base text-studio-primary font-medium">Branding</p>
+                                        <p class="text-xs text-studio-darkText/60 font-light">Definición de base de marca, posicionamiento y tono</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-studio-accent font-mono uppercase">Esencial</span>
+                            </label>
+
+                            <!-- Option 2 -->
+                            <label class="flex items-center justify-between p-4 rounded-xl border border-studio-lightMuted/60 bg-[#faf8f6] cursor-pointer hover:border-studio-primary transition-all duration-300 select-none">
+                                <div class="flex items-center space-x-4">
+                                    <input type="checkbox" id="srv-identidad" class="w-5 h-5 accent-studio-primary cursor-pointer" onchange="updatePlannerProposal()">
+                                    <div>
+                                        <p class="font-serif-elegant text-base text-studio-primary font-medium">Identidad Visual</p>
+                                        <p class="text-xs text-studio-darkText/60 font-light">Estilo visual, colores, tipografías y logotipo</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-studio-accent font-mono uppercase">Diseño</span>
+                            </label>
+
+                            <!-- Option 3 -->
+                            <label class="flex items-center justify-between p-4 rounded-xl border border-studio-lightMuted/60 bg-[#faf8f6] cursor-pointer hover:border-studio-primary transition-all duration-300 select-none">
+                                <div class="flex items-center space-x-4">
+                                    <input type="checkbox" id="srv-redes" class="w-5 h-5 accent-studio-primary cursor-pointer" onchange="updatePlannerProposal()">
+                                    <div>
+                                        <p class="font-serif-elegant text-base text-studio-primary font-medium">Redes Sociales</p>
+                                        <p class="text-xs text-studio-darkText/60 font-light">Organización y planificación de presencia en redes</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-studio-accent font-mono uppercase">Gestión</span>
+                            </label>
+
+                            <!-- Option 4 -->
+                            <label class="flex items-center justify-between p-4 rounded-xl border border-studio-lightMuted/60 bg-[#faf8f6] cursor-pointer hover:border-studio-primary transition-all duration-300 select-none">
+                                <div class="flex items-center space-x-4">
+                                    <input type="checkbox" id="srv-contenido" class="w-5 h-5 accent-studio-primary cursor-pointer" onchange="updatePlannerProposal()">
+                                    <div>
+                                        <p class="font-serif-elegant text-base text-studio-primary font-medium">Creación de Contenido</p>
+                                        <p class="text-xs text-studio-darkText/60 font-light">Diseño, ideas y edición adaptada a tu objetivo</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-studio-accent font-mono uppercase">Producción</span>
+                            </label>
+
+                            <!-- Option 5 -->
+                            <label class="flex items-center justify-between p-4 rounded-xl border border-studio-lightMuted/60 bg-[#faf8f6] cursor-pointer hover:border-studio-primary transition-all duration-300 select-none">
+                                <div class="flex items-center space-x-4">
+                                    <input type="checkbox" id="srv-copywriting" class="w-5 h-5 accent-studio-primary cursor-pointer" onchange="updatePlannerProposal()">
+                                    <div>
+                                        <p class="font-serif-elegant text-base text-studio-primary font-medium">Copywriting</p>
+                                        <p class="text-xs text-studio-darkText/60 font-light">Textos claros, naturales y pensados para conectar</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-studio-accent font-mono uppercase">Palabras</span>
+                            </label>
+                        </div>
+
+                        <!-- Step 2: Output dynamic message -->
+                        <div class="border-t border-studio-lightMuted/60 pt-6">
+                            <p class="text-xs font-semibold tracking-wider text-studio-accent uppercase mb-3">Paso 2: Borrador Generado para iMaGinA Studio</p>
+                            <div class="bg-studio-bg border border-studio-lightMuted rounded-xl p-4 font-mono text-xs text-studio-darkText/90 whitespace-pre-line leading-relaxed min-h-[140px]" id="proposal-output">
+                                Selecciona al menos un servicio para empezar a estructurar la propuesta.
+                            </div>
+                            
+                            <!-- Actions -->
+                            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                                <button onclick="copyPlannerProposal()" class="px-6 py-3 text-xs uppercase tracking-widest bg-studio-primary text-white hover:bg-studio-accent transition-all duration-300 rounded-lg flex items-center justify-center space-x-2 font-medium flex-1">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Copiar Propuesta</span>
+                                </button>
+                                <button onclick="sendProposalToContact()" class="px-6 py-3 text-xs uppercase tracking-widest border border-studio-primary/30 text-studio-primary hover:bg-studio-primary hover:text-white transition-all duration-300 rounded-lg flex items-center justify-center space-x-2 font-medium flex-1">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                    <span>Enviar a Contacto</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= SOBRE MÍ VIEW ================= -->
+            // Scroll to the top of the window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Close Mobile Menu automatically if open
+            const menuPanel = document.getElementById('mobile-menu-panel');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            menuPanel.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }
+
+        // Toggle mobile hamburger menu panel
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menuPanel = document.getElementById('mobile-menu-panel');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+
+            if (menuPanel.classList.contains('hidden')) {
+                menuPanel.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menuPanel.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // Trigger dynamic toast popup messages instead of standard alerts
+        function showNotification(title, body, success = true) {
+            const toast = document.getElementById('toast-message');
+            const toastTitle = document.getElementById('toast-title');
+            const toastBody = document.getElementById('toast-body');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastBody.textContent = body;
+
+            if (success) {
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                toastIcon.className = "w-8 h-8 rounded-full bg-[#1b4332]/20 flex items-center justify-center text-emerald-400";
+            } else {
+                toastIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                toastIcon.className = "w-8 h-8 rounded-full bg-[#3a0c1c]/20 flex items-center justify-center text-studio-accent";
+            }
+
+            // Pull toast transition in
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                // Clear toast transition
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4500);
+        }
+
+        // Copy Email to clipboard function safely
+        function copyEmailToClipboard() {
+            const textToCopy = "infoimagina.studio@gmail.com";
+            
+            // Create fallback dynamic input field
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand("copy");
+                showNotification("¡Enhorabuena!", "El correo se copió correctamente al portapapeles.");
+            } catch (err) {
+                showNotification("Upps", "No pudimos copiarlo, por favor cópialo manualmente.", false);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        // Handle dynamic package planner interactive selections
+        function getSelectedPlannerServices() {
+            const list = [];
+            if (document.getElementById('srv-branding').checked) list.push("· Branding");
+            if (document.getElementById('srv-identidad').checked) list.push("· Identidad Visual");
+            if (document.getElementById('srv-redes').checked) list.push("· Redes Sociales");
+            if (document.getElementById('srv-contenido').checked) list.push("· Creación de Contenido");
+            if (document.getElementById('srv-copywriting').checked) list.push("· Copywriting");
+            return list;
+        }
+
+        function updatePlannerProposal() {
+            const selected = getSelectedPlannerServices();
+            const outputEl = document.getElementById('proposal-output');
+
+            if (selected.length === 0) {
+                outputEl.innerHTML = `Selecciona al menos un servicio arriba para empezar a estructurar la propuesta de tu marca.`;
+                return;
+            }
+
+            let text = `¡Hola iMaGinA Studio!\n\nMe gustaría pedir un presupuesto personalizado para mi marca. He estado explorando el planificador interactivo de vuestra web y considero que los siguientes servicios encajan con mis metas:\n\n`;
+            selected.forEach(srv => {
+                text += `${srv}\n`;
+            });
+            text += `\n¿Podríamos agendar una llamada de valoración de 15 minutos para ver cómo podemos trabajar juntas?`;
+            
+            outputEl.textContent = text;
+        }
+
+        // Copy Planner proposal text
+        function copyPlannerProposal() {
+            const selected = getSelectedPlannerServices();
+            if (selected.length === 0) {
+                showNotification("Aviso", "Por favor, selecciona primero al menos un servicio del planificador.", false);
+                return;
+            }
+
+            const proposalText = document.getElementById('proposal-output').textContent;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = proposalText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand("copy");
+                showNotification("Borrador Copiado", "Copia realizada. Puedes pegarla en tu correo o chat directamente.");
+            } catch (err) {
+                showNotification("Error", "No se pudo copiar automáticamente.", false);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Auto transition proposal to Contact form
+        function sendProposalToContact() {
+            const selected = getSelectedPlannerServices();
+            if (selected.length === 0) {
+                showNotification("Aviso", "Selecciona algún servicio antes de transferirlo al formulario.", false);
+                return;
+            }
+
+            const proposalText = document.getElementById('proposal-output').textContent;
+            
+            // Switch tab to Contact
+            switchTab('contacto');
+            
+            // Fill message form
+            document.getElementById('form-message').value = proposalText;
+            document.getElementById('form-interest').value = "Completo";
+            
+            showNotification("Datos Transferidos", "Hemos insertado tu borrador personalizado en el formulario de contacto.");
+        }
+
+        // Select specific package button logic inside services list
+        function selectPackage(key) {
+            // Check correct checkboxes in planner tool
+            // Reset all checkboxes first
+            document.getElementById('srv-branding').checked = false;
+            document.getElementById('srv-identidad').checked = false;
+            document.getElementById('srv-redes').checked = false;
+            document.getElementById('srv-contenido').checked = false;
+            document.getElementById('srv-copywriting').checked = false;
+
+            if (key === 'branding') document.getElementById('srv-branding').checked = true;
+            if (key === 'identidad') document.getElementById('srv-identidad').checked = true;
+            if (key === 'redes') document.getElementById('srv-redes').checked = true;
+            if (key === 'contenido') document.getElementById('srv-contenido').checked = true;
+            if (key === 'copywriting') document.getElementById('srv-copywriting').checked = true;
+
+            updatePlannerProposal();
+
+            // Scroll down directly to dynamic builder planner tools section
+            document.getElementById('pack-planner').scrollIntoView({ behavior: 'smooth' });
+            showNotification("Servicio Marcado", "Hemos preseleccionado este servicio en el Planificador de propuesta de abajo.");
+        }
+
+        // Submit message form logic
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const brand = document.getElementById('form-brand').value || "No especificado";
+            const email = document.getElementById('form-email').value;
+            
+            // Gather selected interests
+            const selectedInterests = Array.from(document.querySelectorAll('input[name="interest"]:checked')).map(cb => cb.value);
+            const interest = selectedInterests.length > 0 ? selectedInterests.join(', ') : "Ninguno seleccionado";
+            
+            const message = document.getElementById('form-message').value;
+
+            // Simple visual loading simulation
+            showNotification("Enviando...", "Estamos procesando tu consulta de marca. Un segundo.", true);
+
+            setTimeout(() => {
+                // Clear inputs
+                document.getElementById('contact-studio-form').reset();
+                showNotification("¡Enviado!", `Gracias ${name}. Marta analizará tu propuesta para la marca "${brand}" (Interés: ${interest}) y te escribirá pronto.`);
+            }, 1500);
+        }
+
+        // Initial setup
+        window.onload = function() {
+            // Start by displaying the home view elegantly
+            switchTab('home');
+        }
+    </script>
+</body>
+</html>
